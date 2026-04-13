@@ -1,14 +1,13 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "spectroscopy-toolbox"
 version = "0.1.0"
 description = "A data analysis toolkit for the Tartu Observatory Fibre-fed Echelle Spectrograph (TOFES) and compatible echelle spectrograph datasets."
 readme = "README.md"
-license = "GPL3.0-or-later"
-license-files = ["LICENSE.rst"]
+license = "GPL-3.0-or-later"
 requires-python = ">=3.12"
 authors = [
     { name = "Sandipan Borthakur", email = "sandipan.borhakur@ut.ee" }

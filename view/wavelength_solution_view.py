@@ -182,11 +182,21 @@ class PlotCanvas(FigureCanvas):
         self.axes = self.fig.add_subplot(111)
         self.table = table  # Store reference to the QTableWidget
         super(PlotCanvas, self).__init__(self.fig)
+        # Initialise temp attributes so Add Line is safe before any selection
+        self.temporder = None
+        self.temppeak = None
+        self.tempwidth = None
+        self.tempheight = None
         # Plot based on index
         self.plot(index)
 
     def on_addline_button_click(self):
         wpeak = 0
+
+        if any(v is None for v in
+               (self.temporder, self.temppeak, self.tempwidth, self.tempheight)):
+            print("Please select a spectral line region containing a peak first.")
+            return
 
         # wave, order, pos, width, height, flag
         test = [[wpeak, self.temporder, self.temppeak, self.tempwidth, self.tempheight, True]]
@@ -240,6 +250,8 @@ class PlotCanvas(FigureCanvas):
             self.temppeak = peaks_obs[0] + self.tempxfirst
             self.tempwidth = peak_info_obs['widths'][ind][0]
             self.tempheight = peak_info_obs['peak_heights'][ind][0]
+        else:
+            print("No peak found in selected region — widen the selection.")
 
     def plot(self, index):
         self.button = QPushButton('Add line', self)
