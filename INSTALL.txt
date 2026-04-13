@@ -1,0 +1,252 @@
+================================================================================
+  SPECTROSCOPY TOOLBOX — INSTALLATION GUIDE
+  A data analysis toolkit for the Tartu Observatory Fibre-fed Echelle
+  Spectrograph (TOFES) and compatible echelle spectrograph datasets.
+================================================================================
+
+TABLE OF CONTENTS
+-----------------
+  1. System Requirements
+  2. Prerequisites
+  3. Getting the Source Code
+  4. Setting Up a Virtual Environment (Recommended)
+  5. Installing the Project
+  6. Running the Application
+  7. Verifying the Installation
+  8. Troubleshooting
+  9. Uninstallation
+
+
+--------------------------------------------------------------------------------
+1. SYSTEM REQUIREMENTS
+--------------------------------------------------------------------------------
+
+  - Operating System : Ubuntu 24.04 LTS (officially supported)
+                       Other Linux distributions may work but are untested.
+                       macOS and Windows are not officially supported.
+  - Python           : 3.12 or higher
+  - RAM              : 2 GB minimum, 4 GB recommended
+  - Disk Space       : ~500 MB (including dependencies)
+  - Display          : A graphical desktop environment is required (Qt GUI)
+
+
+--------------------------------------------------------------------------------
+2. PREREQUISITES
+--------------------------------------------------------------------------------
+
+  Ensure the following are installed on your system before proceeding.
+
+  a) Python 3.12+
+     Check your version:
+       $ python3 --version
+
+     If not installed, run:
+       $ sudo apt update
+       $ sudo apt install python3.12 python3.12-pip python3.12-venv
+
+  b) Git
+     Check if Git is available:
+       $ git --version
+
+     If not installed, run:
+       $ sudo apt install git
+
+  c) pip 23+ and build tools
+     Upgrade pip and install the build frontend:
+       $ python3 -m pip install --upgrade pip build
+
+  d) System-level Qt5 dependencies (required by PyQt5):
+       $ sudo apt install libxcb-xinerama0 libxcb-icccm4 libxcb-image0 \
+           libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
+           libxcb-xfixes0
+
+
+--------------------------------------------------------------------------------
+3. GETTING THE SOURCE CODE
+--------------------------------------------------------------------------------
+
+  Clone the repository from GitHub:
+
+    $ git clone https://github.com/Sandipan-Borthakur/spectroscopy-toolbox.git
+    $ cd spectroscopy-toolbox
+
+  To stay up to date with the latest changes later, run:
+
+    $ git pull origin master
+
+
+--------------------------------------------------------------------------------
+4. SETTING UP A VIRTUAL ENVIRONMENT (RECOMMENDED)
+--------------------------------------------------------------------------------
+
+  Using a virtual environment keeps dependencies isolated from your system
+  Python installation and avoids version conflicts.
+
+  Create the virtual environment:
+
+    $ python3 -m venv venv
+
+  Activate it:
+
+    $ source venv/bin/activate
+
+  Your terminal prompt should now be prefixed with "(venv)".
+
+  To deactivate the environment when you are done:
+
+    $ deactivate
+
+
+--------------------------------------------------------------------------------
+5. INSTALLING THE PROJECT
+--------------------------------------------------------------------------------
+
+  All dependencies are declared in pyproject.toml and installed via pip.
+  Make sure your virtual environment is active before proceeding.
+
+  Step 1 — Upgrade pip and install the build frontend:
+
+    $ pip install --upgrade pip build
+
+  Step 2 — Install the project in editable mode:
+
+    $ pip install -e .
+
+  pip reads pyproject.toml, resolves all dependencies listed under
+  [project.dependencies], and installs them into your active environment:
+
+    - PyQt5>=5.15.0       GUI framework
+    - astropy>=7.1.0      FITS file reading and astronomical data handling
+    - numpy>=1.26.4       Numerical computing
+    - scipy>=1.11.0       Scientific algorithms (Gaussian fitting, interpolation)
+    - matplotlib>=3.8.0   Spectral plotting and visualisation
+    - scikit-learn>=1.0.0 Kernel regression (continuum normalisation)
+
+  The editable install (-e) means any changes you make to the source code
+  are immediately reflected without needing to reinstall the package.
+
+  Step 3 (Optional) — Install developer extras (testing and linting tools):
+
+    $ pip install -e ".[dev]"
+
+  This additionally installs:
+    - pytest>=7.0         Test runner
+    - pytest-qt>=4.0      PyQt5 testing plugin
+    - flake8>=6.0         Code style linter
+    - black>=23.0         Code formatter
+
+  Step 4 (Optional) — Build a distributable package:
+
+    $ python -m build
+
+  This produces a source archive and a wheel in the dist/ directory, which
+  can be shared or uploaded to PyPI.
+
+
+--------------------------------------------------------------------------------
+6. RUNNING THE APPLICATION
+--------------------------------------------------------------------------------
+
+  Make sure you are inside the project root directory and your virtual
+  environment is active, then launch the application:
+
+    $ python main.py
+
+  Alternatively, use the registered entry point installed by pyproject.toml:
+
+    $ spectroscopy-toolbox
+
+  The Spectroscopy Toolbox GUI window will open. Use the Menu to select one
+  of the available tools:
+
+    - Readout Noise Calculator
+    - Gain Calculator
+    - Spectral Resolution Calculator
+    - Wavelength Solution Generator
+    - Signal-to-Noise Calculator
+    - Continuum Normalisation Tool
+
+
+--------------------------------------------------------------------------------
+7. VERIFYING THE INSTALLATION
+--------------------------------------------------------------------------------
+
+  To confirm all critical dependencies loaded correctly, run:
+
+    $ python -c "import PyQt5; import numpy; import scipy; import astropy; \
+        import matplotlib; import sklearn; print('All dependencies OK')"
+
+  Expected output:
+    All dependencies OK
+
+  To check installed package versions:
+
+    $ pip show numpy scipy astropy matplotlib scikit-learn PyQt5
+
+  To confirm the project itself is installed:
+
+    $ pip show spectroscopy-toolbox
+
+
+--------------------------------------------------------------------------------
+8. TROUBLESHOOTING
+--------------------------------------------------------------------------------
+
+  Problem : "No module named 'PyQt5'"
+  Fix     : Ensure the virtual environment is active and re-run:
+              $ pip install -e .
+
+  Problem : "cannot connect to X server" or Qt display errors
+  Fix     : Ensure you are running in a graphical desktop session, not a
+            headless server. For remote access, use X forwarding:
+              $ ssh -X user@host
+
+  Problem : "ImportError: libGL.so.1: cannot open shared object file"
+  Fix     : Install the missing OpenGL library:
+              $ sudo apt install libgl1-mesa-glx
+
+  Problem : FITS files fail to load
+  Fix     : Verify the file has a .fit or .fits extension and is a valid
+            FITS format. Astropy supports most standard FITS variants.
+
+  Problem : PyQt5 installation fails on pip
+  Fix     : Try the system package instead:
+              $ sudo apt install python3-pyqt5
+            Then remove PyQt5 from [project.dependencies] in pyproject.toml
+            and re-run: $ pip install -e .
+
+  Problem : "ModuleNotFoundError" for any other package
+  Fix     : Re-run the install step:
+              $ pip install -e .
+
+  Problem : pyproject.toml install fails with "build frontend not found"
+  Fix     : Install the build tools first:
+              $ pip install --upgrade pip build setuptools wheel
+
+  For further help, open an issue on the project's GitHub page:
+    https://github.com/Sandipan-Borthakur/spectroscopy-toolbox/issues
+
+
+--------------------------------------------------------------------------------
+9. UNINSTALLATION
+--------------------------------------------------------------------------------
+
+  To uninstall only the package from your environment while keeping the
+  source folder:
+
+    $ pip uninstall spectroscopy-toolbox
+
+  To remove the project and its entire virtual environment completely:
+
+    $ deactivate           # if the venv is currently active
+    $ cd ..
+    $ rm -rf spectroscopy-toolbox
+
+  No system-wide changes are made by this project beyond the apt packages
+  installed in Section 2.
+
+
+================================================================================
+  For more information, refer to the README.md file or visit:
+  https://github.com/Sandipan-Borthakur/spectroscopy-toolbox
+================================================================================

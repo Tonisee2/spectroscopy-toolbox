@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "spectroscopy-toolbox"
+version = "0.1.0"
+description = "A data analysis toolkit for the Tartu Observatory Fibre-fed Echelle Spectrograph (TOFES) and compatible echelle spectrograph datasets."
+readme = "README.md"
+license = "GPL3.0-or-later"
+license-files = ["LICENSE.rst"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Sandipan Borthakur", email = "sandipan.borhakur@ut.ee" }
+]
+keywords = ["spectroscopy", "astronomy", "echelle", "FITS", "TOFES"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+]
+
+dependencies = [
+    "PyQt5>=5.15.0",
+    "astropy>=7.1.1",
+    "numpy>=1.26.4",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "scikit-learn>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-qt>=4.0",
+    "flake8>=6.0",
+    "black>=23.0",
+]
+
+[project.scripts]
+spectroscopy-toolbox = "main:main"
+
+[project.urls]
+Homepage = "https://github.com/Sandipan-Borthakur/spectroscopy-toolbox"
+Repository = "https://github.com/Sandipan-Borthakur/spectroscopy-toolbox"
+"Bug Tracker" = "https://github.com/Sandipan-Borthakur/spectroscopy-toolbox/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["controller*", "model*", "view*"]
+
+[tool.setuptools.package-data]
+"*" = [
+    "*.ui",
+    "*.fits",
+    "*.fit",
+    "*.npz",
+    "*.txt",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

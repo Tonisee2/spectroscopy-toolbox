@@ -1,0 +1,26 @@
+# ============================================================
+# Spectroscopy Toolbox — Python Dependencies
+# ============================================================
+# Install with:
+#   pip install -r requirements.txt
+#
+# Tested on Ubuntu 24.04 with Python 3.12
+# ============================================================
+
+# --- GUI Framework ---
+PyQt5>=5.15.0
+
+# --- Astronomical Data Handling (FITS files) ---
+astropy>=7.1.1
+
+# --- Numerical Computing ---
+numpy>=1.26.4
+
+# --- Scientific Algorithms (Gaussian fitting, spline/polynomial interpolation) ---
+scipy>=1.11.0
+
+# --- Plotting & Visualisation ---
+matplotlib>=3.8.0
+
+# --- Machine Learning (Kernel regression for continuum normalisation) ---
+scikit-learn>=1.0.0
